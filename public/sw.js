@@ -1,0 +1,6 @@
+const CACHE_NAME = 'dentalcare-pro-v3';
+const BASE = new URL('./', self.registration.scope);
+const CORE = ['.', 'index.html', 'manifest.webmanifest', 'icon.svg'].map(x => new URL(x, BASE).toString());
+self.addEventListener('install', event => { event.waitUntil((async () => { const cache = await caches.open(CACHE_NAME); await cache.addAll(CORE); await self.skipWaiting(); })()); });
+self.addEventListener('activate', event => { event.waitUntil((async () => { const keys = await caches.keys(); await Promise.all(keys.filter(k => k.startsWith('dentalcare-pro-') && k !== CACHE_NAME).map(k => caches.delete(k))); await self.clients.claim(); })()); });
+self.addEventListener('fetch', event => { const req = event.request; if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return; event.respondWith((async () => { const cache = await caches.open(CACHE_NAME); const cached = await cache.match(req); if (cached) return cached; try { const response = await fetch(req); if (response && response.ok) await cache.put(req, response.clone()); return response; } catch { if (req.mode === 'navigate') return (await cache.match(new URL('index.html', BASE).toString())) || Response.error(); return Response.error(); } })()); });

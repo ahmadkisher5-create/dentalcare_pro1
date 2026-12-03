@@ -1,0 +1,12 @@
+{
+ "name":"DentalCare Pro - عيادة الأسنان",
+ "short_name":"DentalCare",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#f4f8fa",
+ "theme_color":"#123b55",
+ "lang":"ar",
+ "dir":"rtl",
+ "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
